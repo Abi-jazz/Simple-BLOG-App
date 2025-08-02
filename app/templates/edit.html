@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+        {% block title %}Edit Post{% endblock %}
+        {% block nav %}
+            <a href="/logout">Logout</a>
+        {% endblock %}
+        {% block content %}
+        <div class="container">
+            <div class="col-md-offset-3 col-md-5" style="margin-top: 20px;">
+                <h3 class="page-header text-primary ">Edit Post </h3>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form action="{{ url_for('blog.edit', id=post.id) }}" method="POST">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" value="{{post.title}}">
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <textarea class="form-control" name="content" rows="5">{{ post.content }}</textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="ADD" class="btn btn-block">
+                    </div>
+                    
+                </form>
+            </div>
+
+        </div>
+        <script>
+            $(document).ready(function(){$(".alert").hide(3000)});
+        </script>
+        {% endblock %}

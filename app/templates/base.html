@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>{% block title %}Blog Page{% endblock %}</title>
+        <link rel="stylesheet", href="{{url_for('static', filename='bootstrap.min.css')}}">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <script src="{{url_for('static', filename='jquery.min.js')}}"></script>
+    </head>
+    <body>
+        <nav style="text-align: right;" class="p-3 bg-light">
+            {% block nav %}
+            <a href="{{ url_for('blog.create') }}">Create</a>
+            <a href="{{ url_for('auth.login') }}">Login</a>
+            <a href="{{ url_for('auth.register') }}">Register</a>
+            <a href="{{ url_for('auth.logout') }}">Logout</a>
+            <a href="{{ url_for('blog.edit', id=post.id) }}">Edit</a>
+            <a href="{{url_for('auth.resetpassword')}}">Reset Password</a>
+            {% endblock %}
+            
+        </nav>
+
+        <div class="container mt-4">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+    
+            {% block content %}{% endblock %}
+        </div>
+    
+        <script>
+            $(document).ready(function(){$(".alert").hide(3000)});
+        </script>
+        
+    </body>
+</html>

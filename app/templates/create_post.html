@@ -1,0 +1,41 @@
+
+        {% extends 'base.html' %}
+        {% block title %}Create Post{% endblock %}
+        {% block nav %}
+            <a href="/logout">Logout</a>
+        {% endblock %}
+        
+        {% block content %}
+        <div class="container">
+            <div class="col-md-offset-3 col-md-5" style="margin-top: 20px;">
+                <h3 class="page-header text-primary ">Create Your Post </h3>
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                <form action="/create_post" method="POST">
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" name="title" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Content</label>
+                        <!-- <input type="textarea" name="content" class="form-control"> -->
+                        <textarea class="form-control" name="content" ></textarea>
+                    </div>
+                    <div class="form-group">
+                        <input type="submit" value="ADD" class="btn btn-block">
+                    </div>
+                    
+                </form>
+            </div>
+
+        </div>
+        <script>
+            $(document).ready(function(){$(".alert").hide(3000)});
+        </script>
+        {% endblock %}
+    
